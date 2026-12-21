@@ -20,6 +20,7 @@ jobs:
           node --check server/index.js
           node --check public/game.js
           node --check public/sprites.js
+          node --check public/terrain.js
       - name: Start server and run smoke test
         working-directory: diablo-like-web
         run: |

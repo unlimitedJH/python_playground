@@ -92,6 +92,40 @@
   #btnChat, #btnSell { cursor:pointer; }
   body:not(.touch) #btnChat { display:none; }
   button, input, select, textarea { font-family: inherit; }
+
+  /* ---- visual polish: metal frames, glass orbs, glowing slots ---- */
+  .orb { border-color:#6d5230; box-shadow:0 0 0 2px #160d08, 0 0 0 3px #a98549, 0 4px 14px #000, inset 0 0 18px #000; }
+  .orb::after { content:''; position:absolute; inset:0; border-radius:50%; background:radial-gradient(ellipse 46% 30% at 36% 20%, #ffffff8c, #ffffff14 60%, transparent 62%), radial-gradient(circle at 50% 50%, transparent 56%, #0009 100%); pointer-events:none; }
+  .orb span { z-index:1; text-shadow:0 0 3px #000, 0 1px 2px #000, 0 0 6px #000; }
+  .orb .fill::before { content:''; position:absolute; left:0; right:0; top:0; height:5px; background:linear-gradient(#ffffff80, transparent); }
+  #hpOrb .fill { background:radial-gradient(circle at 40% 30%, #ff6a5a, #c4201e 45%, #5a0a0e); } #mpOrb .fill { background:radial-gradient(circle at 40% 30%, #7ab0ff, #2a54cc 45%, #0c1858); }
+  #bar { background:linear-gradient(#3a2a1a, #1c120b 45%, #100a06); border:2px solid #8a6a3a; border-radius:6px; box-shadow:0 0 0 2px #160d08, 0 4px 12px #000a, inset 0 1px 0 #ffffff22; }
+  .slot { background:radial-gradient(circle at 50% 35%, #3a2c20, #120c09 75%); border:2px solid #7a5c34; border-radius:6px; box-shadow:0 0 0 1px #0a0604, inset 0 1px 0 #ffffff26, inset 0 -6px 10px #0007; text-shadow:0 1px 3px #000; }
+  .slot:active { filter:brightness(1.35); }
+  .slot[data-s="1"], body.touch #sk .slot[data-s="1"] { background:radial-gradient(circle at 50% 40%, #7a3414, #1c0c07 78%); } .slot[data-s="2"], body.touch #sk .slot[data-s="2"] { background:radial-gradient(circle at 50% 40%, #1f5474, #08131c 78%); } .slot[data-s="3"], body.touch #sk .slot[data-s="3"] { background:radial-gradient(circle at 50% 40%, #66562a, #17110a 78%); }
+  .slot[data-s="4"], body.touch #sk .slot[data-s="4"] { background:radial-gradient(circle at 50% 40%, #50307a, #100a1c 78%); } .slot[data-s="5"], body.touch #sk .slot[data-s="5"] { background:radial-gradient(circle at 50% 40%, #7a1f24, #1a0709 78%); }
+  body.touch #sk .slot { border-radius:12px; } body.touch #sk .slot[data-s] { opacity:.94; }
+  #btnAtk { background:radial-gradient(circle at 50% 40%, #6a6e7c, #14141a 78%) !important; }
+  .slot.sel { border-color:#ffd24a; box-shadow:0 0 0 1px #0a0604, 0 0 10px #ffb53acc, inset 0 0 8px #ffd24a55; }
+  #xp { border-color:#8a6a3a; border-radius:3px; overflow:hidden; } #xp div { background:linear-gradient(#ffe08a, #c8902a 55%, #8a5c14); }
+  #mini { border:2px solid #8a6a3a; border-radius:6px; box-shadow:0 0 0 2px #160d08, 0 3px 10px #000b; }
+  #target .b { border-color:#7a4a2a; border-radius:3px; overflow:hidden; } #target .b div { background:linear-gradient(#f0604a, #a81e1c 60%, #6a0e10); }
+  #panel, #trade, #rank, #tip { border-radius:8px; background:linear-gradient(#211811, #120c08); border-color:#8a6a3a; box-shadow:0 0 0 2px #160d08, 0 6px 24px #000; }
+  #panel h3 { border-bottom:1px solid #6a4e28; text-shadow:0 1px 2px #000; }
+  .it { background:radial-gradient(circle at 50% 40%, #2c2219, #0e0906 80%); border-radius:5px; } .it canvas { width:38px; height:34px; image-rendering:pixelated; pointer-events:none; max-width:100%; }
+  .it.magic { background:radial-gradient(circle at 50% 40%, #26346e, #0b0e1e 80%); } .it.rare { background:radial-gradient(circle at 50% 40%, #64541c, #171206 80%); } .it.unique { background:radial-gradient(circle at 50% 40%, #743a10, #1a0c04 80%); }
+  .sb { background:linear-gradient(#3e2a1a, #241610); border-color:#7a5c34; border-radius:5px; box-shadow:inset 0 1px 0 #ffffff1c; } .sb:active { filter:brightness(1.3); }
+  #chatlog { border-radius:5px; } #chatlog:empty { visibility:hidden; }
+  #banner { font-weight:bold; font-size:24px; color:#f0cc74; text-shadow:0 0 8px #000, 0 2px 3px #000, 0 0 2px #000; padding:7px 46px; background:linear-gradient(90deg, transparent, #0b0608d9 25%, #0b0608d9 75%, transparent); }
+  body.touch #banner { font-size:17px; letter-spacing:1px; top:122px; }
+  #login { background:radial-gradient(ellipse at 50% 85%, #3a1c10 0, #160b12 45%, #07050a 100%); padding-bottom:min(38vh, 330px); overflow:hidden; }
+  #login > * { position:relative; z-index:1; }
+  #login #scene { position:absolute; left:0; right:0; bottom:0; width:100%; height:min(46vh, 400px); image-rendering:pixelated; z-index:0; -webkit-mask-image:linear-gradient(transparent, #000 35%); mask-image:linear-gradient(transparent, #000 35%); }
+  #login h1 { text-align:center; line-height:1.02; font-weight:900; font-size:clamp(36px, 11vw, 62px); letter-spacing:2px; color:#e0482e; background:linear-gradient(#ffd98a, #e8582a 48%, #7a1414); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; text-shadow:none; filter:drop-shadow(0 3px 0 #1a0608) drop-shadow(0 0 16px #c0301a99); }
+  #login p { padding:0 22px; word-break:keep-all; } #login input { border-color:#8a6a3a; border-radius:6px; background:#0b0806e6; }
+  #login button { border-radius:6px; font-weight:bold; border-color:#d8883a; background:linear-gradient(#b0401e, #5a1810); box-shadow:0 0 18px #c0401a77, inset 0 1px 0 #ffffff44; }
+  #death { background:radial-gradient(#5a000066, #1a0000dd); font-weight:bold; }
+  @media (max-height:520px) { #login { padding-bottom:0; gap:7px; } #login h1 { font-size:34px; } #login h1 br { display:none; } #login #scene { opacity:.55; height:70vh; } }
 </style>
 </head>
 <body>
@@ -163,13 +197,15 @@
 <div id="rank" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#17110cf5;border:3px solid var(--edge);padding:12px 16px;z-index:70;font-size:14px;line-height:1.6;max-width:90vw"></div>
 <div id="death"><div>당신은 죽었습니다</div><div style="font-size:18px" id="deathT"></div></div>
 <div id="login">
-  <h1>DARK PIXEL ONLINE</h1>
+  <canvas id="scene"></canvas>
+  <h1>DARK PIXEL<br>ONLINE</h1>
   <p>도트 감성 쿼터뷰 핵앤슬래시 MMORPG<br>이름을 입력하면 같은 이름으로 다시 접속해 캐릭터를 이어갑니다.</p>
   <input id="nameIn" maxlength="14" placeholder="영웅의 이름" autofocus>
   <button id="go">입장</button>
   <div id="err"></div>
 </div>
 <script src="sprites.js"></script>
+<script src="terrain.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

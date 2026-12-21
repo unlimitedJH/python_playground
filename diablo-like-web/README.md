@@ -2,7 +2,7 @@
 
 디아블로 2를 닮은 **2D 도트(픽셀아트) 쿼터뷰 MMORPG 웹게임**입니다.
 브라우저(HTML5 Canvas)에서 바로 실행되고, Node.js + WebSocket 서버가 월드를 권위적으로(authoritative) 시뮬레이션하므로 **여러 명이 같은 월드에 동시에 접속**할 수 있습니다.
-외부 이미지/사운드 에셋 없이 모든 스프라이트를 코드로 생성합니다(`public/sprites.js`).
+외부 이미지/사운드 에셋 없이 모든 스프라이트를 코드로 생성합니다(`public/sprites.js`, 바닥은 `public/terrain.js`).
 
 ## 실행 방법
 
@@ -119,7 +119,8 @@ diablo-like-web/
   server/index.js        정적 파일 + WebSocket 게임 서버 (20Hz 틱, 맵/AI/전투/드롭/저장)
   server/smoke-test.js   WebSocket 봇으로 접속·이동·전투·드롭을 검증
   public/index.html      HUD/인벤토리 DOM UI
-  public/sprites.js      절차적 도트 스프라이트·타일 생성
+  public/sprites.js      캐릭터·몬스터·나무·건물 스프라이트 생성 (작은 3D 모델을 도트로 렌더링)
+  public/terrain.js      바닥을 픽셀 단위로 그려 128x128 조각으로 캐시
   public/game.js         클라이언트(네트워크, 입력, 쿼터뷰 렌더링, 이펙트)
   data/                  플레이어 저장 파일(saves.json, git 제외)
 ```
@@ -561,3 +562,6 @@ PC에서 `npm start` 후 폰 브라우저로 `http://<PC의 IP주소>:3000` 에 
 
 ## 업데이트: 버프/디버프 표시 줄
 화면 아래 가운데에 현재 효과와 남은 시간을 표시합니다.
+
+## 업데이트: 그래픽 전면 개선
+캐릭터·몬스터가 8방향으로 움직이고, 직업별 외형, 지역별 바닥·나무·바위, 던전 벽, 조명과 스킬 효과, 메뉴와 시작 화면을 새로 그렸습니다. 느린 기기에서는 색 조명을 자동으로 끕니다.
