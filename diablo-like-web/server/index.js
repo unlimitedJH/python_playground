@@ -738,7 +738,7 @@ function statsCmd(p) {
   log(p, `직업 ${(CLASSES[p.cls | 0] || CLASSES[0]).n} · 던전 클리어 ${a.dungeons | 0}회${p.fate ? ' · 카드 ' + (fateOf(p) || {}).n : ''}`, '#aaddff');
 }
 function newsCmd(p) {
-  for (const l of ['📰 최근 새 소식', '• 🏰던전: 클리어 기록/업적(던전 마스터·악몽 정복자)/파티 모집 📢 버튼 추가', '• 🎓직업(전사/마법사/궁수/성직자)과 직업 패시브, 🏰던전 4종(악몽 난이도, 파티 입장), 🃏운명 카드 16종 추가', '• 🎒창의 탭 메뉴로 모든 명령을 버튼으로 사용 (정보/마을/전투/합성/금융/소셜)', '• 새 몬스터 임프, 4번째 보스 오우거 왕(지옥 지대), 지옥 지대(43칸 이상)', '• 챔피언 무리와 속성(마나흡수·가시·빙결), 세트 장비 5종, 💖 회복의 물약', '• 월드 이벤트: 블러드 문, 유성우(미니맵 노란 점), 낮밤·비 날씨', '• 은행·낚시·영약·주사위 내기·귓속말·랭킹·통계 (모두 🎒창 버튼에 있음)', '• 미니맵에 보스 위치가 항상 표시됩니다']) log(p, l, '#ffe08a');
+  for (const l of ['📰 최근 새 소식', '• 🎨 그래픽 전면 개선: 8방향 캐릭터, 직업별 외형, 새 지형·던전·조명·스킬 효과', '• 🏰던전: 클리어 기록/업적(던전 마스터·악몽 정복자)/파티 모집 📢 버튼 추가', '• 🎓직업(전사/마법사/궁수/성직자)과 직업 패시브, 🏰던전 4종(악몽 난이도, 파티 입장), 🃏운명 카드 16종 추가', '• 🎒창의 탭 메뉴로 모든 명령을 버튼으로 사용 (정보/마을/전투/합성/금융/소셜)', '• 새 몬스터 임프, 4번째 보스 오우거 왕(지옥 지대), 지옥 지대(43칸 이상)', '• 챔피언 무리와 속성(마나흡수·가시·빙결), 세트 장비 5종, 💖 회복의 물약', '• 월드 이벤트: 블러드 문, 유성우(미니맵 노란 점), 낮밤·비 날씨', '• 은행·낚시·영약·주사위 내기·귓속말·랭킹·통계 (모두 🎒창 버튼에 있음)', '• 미니맵에 보스 위치가 항상 표시됩니다']) log(p, l, '#ffe08a');
 }
 function skillResetCmd(p, rest) {
   const cost = 120 * p.level, spent = [1, 2, 3, 4, 5].reduce((a, k) => a + p.skills[k] - 1, 0);
@@ -1043,7 +1043,7 @@ function classSkill(p, n, dx, dy, len) {
   }
   if (c === 2 && n === 3) { // 마법사: 연쇄 번개
     let from = { x: p.x, y: p.y }, hit = new Set(); events.push({ t: 'nova', x: p.x, y: p.y });
-    for (let i = 0; i < 4; i++) { let best = null, bd = 8; for (const m of monsters.values()) if (!hit.has(m)) { const d = Math.hypot(m.x - from.x, m.y - from.y); if (d < bd) { bd = d; best = m; } } if (!best) break; hit.add(best); events.push({ t: 'boom', x: best.x, y: best.y }); hurtMonster(best, Math.round((p.dmg * 1.5 + p.level) * f * (1 - 0.15 * i)), p); from = best; }
+    for (let i = 0; i < 4; i++) { let best = null, bd = 8; for (const m of monsters.values()) if (!hit.has(m)) { const d = Math.hypot(m.x - from.x, m.y - from.y); if (d < bd) { bd = d; best = m; } } if (!best) break; hit.add(best); events.push({ t: 'bolt', x: from.x, y: from.y, x2: best.x, y2: best.y }); events.push({ t: 'boom', x: best.x, y: best.y }); hurtMonster(best, Math.round((p.dmg * 1.5 + p.level) * f * (1 - 0.15 * i)), p); from = best; }
     return true;
   }
   if (c === 3) { // 궁수
@@ -1080,7 +1080,7 @@ function castSkill(p, n, tx, ty) {
   }
   if (n === 5) { // meteor: crashes down on the target spot (up to 9 tiles away), big area damage
     const reach = Math.min(9, len), mx = p.x + dx * reach, my = p.y + dy * reach, rad = 3 + 0.15 * (p.skills[5] - 1);
-    events.push({ t: 'boom', x: mx, y: my }); events.push({ t: 'nova', x: mx, y: my });
+    events.push({ t: 'boom', x: mx, y: my, m: 1 }); events.push({ t: 'nova', x: mx, y: my, f: 1 });
     for (const m of [...monsters.values()]) if (Math.hypot(m.x - mx, m.y - my) < rad) hurtMonster(m, Math.round((p.dmg * 2.6 + p.level * 3) * (1 + 0.15 * (p.skills[5] - 1))), p);
   }
   if (n === 3) {
@@ -1185,11 +1185,11 @@ setInterval(() => {
     if (!mem.length) { dgClose(sl); continue; }
     if (now >= inst.ends) { for (const q of mem) { dgToTown(q); log(q, '⏰ 던전 제한 시간이 끝나 마을로 돌아왔습니다.', '#ffd24a'); q.dirty = true; } dgClose(sl); continue; }
     let left = 0; for (const m of monsters.values()) if (dgSlotOf(m) === sl && m.id !== inst.boss && !m.minionOf) left++; inst.left = left;
-    if (DGS[inst.ti].lava) for (const q of mem) if (!q.dead && rnd() < 0.6) { const a = rnd() * 6.28, r = 1 + rnd() * 4, x = q.x + Math.cos(a) * r, y = q.y + Math.sin(a) * r; if (!solid(x, y)) { dgHaz.push({ x, y, t: 1.3, sl }); events.push({ t: 'nova', x, y }); } }
+    if (DGS[inst.ti].lava) for (const q of mem) if (!q.dead && rnd() < 0.6) { const a = rnd() * 6.28, r = 1 + rnd() * 4, x = q.x + Math.cos(a) * r, y = q.y + Math.sin(a) * r; if (!solid(x, y)) { dgHaz.push({ x, y, t: 1.3, sl }); events.push({ t: 'warn', x, y, r: 1.8, d: 1.3 }); } }
   }
 }, 1000);
 setInterval(() => {
-  for (let i = dgHaz.length - 1; i >= 0; i--) { const h = dgHaz[i]; h.t -= 0.1; if (h.t > 0) continue; dgHaz.splice(i, 1); events.push({ t: 'boom', x: h.x, y: h.y }); for (const q of players.values()) if (!q.dead && dgSlotOf(q) === h.sl && Math.hypot(q.x - h.x, q.y - h.y) < 1.8) hurtPlayer(q, 14 + q.level * 2.5, { lvl: 20, name: '용암 분출', type: 'hazard' }); }
+  for (let i = dgHaz.length - 1; i >= 0; i--) { const h = dgHaz[i]; h.t -= 0.1; if (h.t > 0) continue; dgHaz.splice(i, 1); events.push({ t: 'boom', x: h.x, y: h.y, m: 1 }); for (const q of players.values()) if (!q.dead && dgSlotOf(q) === h.sl && Math.hypot(q.x - h.x, q.y - h.y) < 1.8) hurtPlayer(q, 14 + q.level * 2.5, { lvl: 20, name: '용암 분출', type: 'hazard' }); }
 }, 100);
 function dgKill(m) {
   const sl = dgSlotOf(m), inst = dgInst[sl]; if (!inst || m.id !== inst.boss) return;
@@ -1385,7 +1385,7 @@ setInterval(() => {
     for (const h of herbs) if (h.cd <= 0 && near(h)) st.hb.push({ x: +h.x.toFixed(1), y: +h.y.toFixed(1) });
     for (const c of chests) if (c.cd <= 0 && near(c)) st.ch.push({ x: +c.x.toFixed(1), y: +c.y.toFixed(1) });
     for (const sh of shrines) if (sh.cd <= 0 && near(sh)) st.sh.push({ x: +sh.x.toFixed(1), y: +sh.y.toFixed(1), k: sh.k });
-    for (const pr of projectiles) if (near(pr)) st.pr.push({ x: +pr.x.toFixed(2), y: +pr.y.toFixed(2), vx: pr.vx, vy: pr.vy, h: pr.hostile ? 1 : 0 });
+    for (const pr of projectiles) if (near(pr)) st.pr.push({ x: +pr.x.toFixed(2), y: +pr.y.toFixed(2), vx: pr.vx, vy: pr.vy, h: pr.hostile ? 1 : 0, c: pr.hostile ? (pr.mon && (pr.mon.type === 'archer' ? 0 : 1)) | 0 : ((players.get(pr.owner) || {}).cls | 0) });
     send(p, st);
     if (p.dirty) { p.dirty = false; sendInv(p); }
   }
